@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Moneyline</title>
+  <desc id="desc">Illustrated personal finance dashboard with income and spending charts. No real financial data is shown.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#24143e"/>
+    </linearGradient>
+    <linearGradient id="accent" x2="1">
+      <stop stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#background)"/>
+  <rect x="70" y="70" width="1060" height="580" rx="28" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <path d="M112 158v-38l18 22 18-22v38" fill="none" stroke="url(#accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, sans-serif">
+    <text x="174" y="153" fill="#f8fafc" font-size="38" font-weight="700">Moneyline</text>
+    <text x="110" y="211" fill="#94a3b8" font-size="22">Income &amp; spending, in one place.</text>
+    <rect x="912" y="116" width="170" height="48" rx="24" fill="#233044"/>
+    <text x="997" y="147" text-anchor="middle" fill="#cbd5e1" font-size="20">SGD / MYR</text>
+    <rect x="110" y="253" width="600" height="290" rx="18" fill="#182235"/>
+    <text x="138" y="299" fill="#e2e8f0" font-size="23">Monthly overview</text>
+    <path d="M145 487H674M145 437H674M145 387H674" stroke="#334155"/>
+    <g fill="#22d3ee">
+      <rect x="172" y="420" width="24" height="67" rx="5"/>
+      <rect x="251" y="382" width="24" height="105" rx="5"/>
+      <rect x="330" y="400" width="24" height="87" rx="5"/>
+      <rect x="409" y="352" width="24" height="135" rx="5"/>
+      <rect x="488" y="366" width="24" height="121" rx="5"/>
+      <rect x="567" y="331" width="24" height="156" rx="5"/>
+    </g>
+    <g fill="#a78bfa">
+      <rect x="201" y="449" width="24" height="38" rx="5"/>
+      <rect x="280" y="426" width="24" height="61" rx="5"/>
+      <rect x="359" y="438" width="24" height="49" rx="5"/>
+      <rect x="438" y="407" width="24" height="80" rx="5"/>
+      <rect x="517" y="421" width="24" height="66" rx="5"/>
+      <rect x="596" y="397" width="24" height="90" rx="5"/>
+    </g>
+    <rect x="734" y="253" width="348" height="290" rx="18" fill="#182235"/>
+    <text x="762" y="299" fill="#e2e8f0" font-size="23">Spending breakdown</text>
+    <circle cx="823" cy="398" r="59" fill="none" stroke="#334155" stroke-width="23"/>
+    <circle cx="823" cy="398" r="59" fill="none" stroke="#22d3ee" stroke-width="23" stroke-dasharray="180 371" transform="rotate(-90 823 398)"/>
+    <circle cx="823" cy="398" r="59" fill="none" stroke="#a78bfa" stroke-width="23" stroke-dasharray="95 371" stroke-dashoffset="-190" transform="rotate(-90 823 398)"/>
+    <path d="M926 365h118M926 398h96M926 431h108" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+    <text x="110" y="601" fill="#cbd5e1" font-size="21">Accounts · Credit cards · AI statement imports</text>
+    <text x="1082" y="600" text-anchor="end" fill="#64748b" font-size="16">Illustrative preview</text>
+  </g>
+</svg>
