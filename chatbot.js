@@ -389,7 +389,6 @@
           <button class="assistant-suggestion" type="button">How can I contact Alvin?</button>
         </div>
         <div class="assistant-verification" hidden></div>
-        <p class="assistant-ai-notice" hidden>AI questions are sent to Google Gemini. Please don’t enter private information.</p>
         <form class="assistant-form">
           <label class="sr-only" for="portfolio-assistant-input">Ask about Alvin’s portfolio</label>
           <input id="portfolio-assistant-input" class="assistant-input" type="text" maxlength="240" autocomplete="off" placeholder="Ask about projects or experience…" />
@@ -413,7 +412,6 @@
     const sendButton = root.querySelector(".assistant-send");
     const status = root.querySelector(".assistant-status");
     const verification = root.querySelector(".assistant-verification");
-    const aiNotice = root.querySelector(".assistant-ai-notice");
     let aiConfig;
     let aiWidget;
     let aiToken = "";
@@ -427,13 +425,12 @@
         if (!config.enabled || !config.siteKey) return;
         aiConfig = config;
         verification.hidden = false;
-        aiNotice.hidden = false;
         const script = document.createElement("script");
         script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
         script.async = true;
         script.onload = () => {
           aiWidget = window.turnstile.render(verification, {
-            sitekey: config.siteKey, action: "portfolio-chat", size: "flexible", theme: "dark",
+            sitekey: config.siteKey, action: "portfolio-chat", size: "flexible", theme: "dark", appearance: "interaction-only",
             callback: token => { aiToken = token; },
             "expired-callback": () => { aiToken = ""; },
             "error-callback": () => { aiToken = ""; },

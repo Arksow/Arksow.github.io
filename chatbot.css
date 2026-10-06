@@ -530,5 +530,4 @@
     transition: none;
   }
 }
-.assistant-verification { padding: 0 16px 8px; }
-.assistant-ai-notice { margin: 0; padding: 0 16px 8px; font-size: 11px; color: #aebaca; }
+.assistant-verification { padding: 0 16px; }
