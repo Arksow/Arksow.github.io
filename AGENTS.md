@@ -10,7 +10,12 @@ Keep new page-level assets near the existing structure:
 - Add top-level files only for static hosting, documentation, or browser verification.
 
 ## Build, Test, and Development Commands
-There is no package manager or build step. View the site directly in a browser.
+There is no package manager. View the site directly in a browser, or create a
+restricted deployment folder with Node.js 20 or later:
+
+- `node scripts/build-site.mjs` prepares only public website files in `dist/`.
+- `node --test scripts/build-site.test.mjs` verifies deployment file exclusions.
+- See `HOSTING.md` for private-source hosting settings.
 
 - `Start-Process index.html` opens the page locally on Windows.
 - `python -m http.server 8000` serves the repository at `http://localhost:8000`.
