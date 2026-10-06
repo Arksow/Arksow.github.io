@@ -36,7 +36,25 @@ domain; `arksow.github.io` remains a GitHub Pages address.
 ## Secrets
 
 Keep local `.env` files untracked. `.env.example` contains placeholders only.
-The current chatbot searches the portfolio locally and requires no secret.
+The chatbot falls back to local portfolio search when Gemini is unavailable.
+Cloudflare Pages automatically deploys `functions/api/chat.js` as a server-side
+endpoint; it must never be copied into the public static output.
+
+For Gemini, add these Production variables in Cloudflare Pages Settings:
+
+- `GEMINI_API_KEY`: encrypted Secret, created in Google AI Studio.
+- `TURNSTILE_SECRET_KEY`: encrypted Secret for the portfolio's Turnstile widget.
+- `TURNSTILE_SITE_KEY`: public Text value for that widget.
+- `GEMINI_MODEL`: optional Text value; defaults to `gemini-3.5-flash-lite`.
+
+Allow `alvinportfolio.com` in the Turnstile widget. Leave pre-clearance disabled.
+Redeploy after changing settings. The public endpoint exposes only the widget's
+public site key. API requests require a single-use verified token and use only
+deployed portfolio pages as context. Questions are sent to Google Gemini, with
+a notice in the chat interface. Do not enable paid Google billing without an
+explicit budget; free API quotas can be exhausted even with bot protection.
+Run `node --test scripts/*.test.mjs` before deployment.
+
 If a backend is added later, configure secrets in the backend host and access
 them only from server-side code. Never insert secret values into browser
 JavaScript or HTML, including through build-time environment variables.

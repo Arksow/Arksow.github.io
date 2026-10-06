@@ -4,3 +4,5 @@ output/
 .env.*
 !.env.example
 dist/
+.dev.vars
+.dev.vars.*

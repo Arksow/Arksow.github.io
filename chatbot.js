@@ -15,6 +15,8 @@
   ]);
 
   const SYNONYMS = {
+    app: ["apps", "project", "projects"],
+    apps: ["app", "project", "projects"],
     career: ["work", "intern", "experience", "adrenalin"],
     contact: ["email", "reach", "connect"],
     games: ["game", "project", "projects", "play"],
@@ -215,12 +217,8 @@
   }
 
   async function buildKnowledge() {
-    const currentPath = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     const loaded = await Promise.allSettled(
       PAGE_SOURCES.map(async (source) => {
-        if (currentPath === source.path.toLowerCase()) {
-          return { source, doc: document };
-        }
         if (location.protocol === "file:") {
           return { source, doc: await loadLocalDocument(source.path) };
         }
@@ -231,7 +229,13 @@
       }),
     );
 
+    // Keep the previous complete index if a refresh fails; never silently omit a page.
+    if (loaded.some((result) => result.status === "rejected")) {
+      throw new Error("Unable to refresh all portfolio pages");
+    }
+
     const items = [];
+    state.indexedPages = 0;
     loaded.forEach((result) => {
       if (result.status !== "fulfilled") return;
       state.indexedPages += 1;
@@ -305,7 +309,7 @@
     const asksForWork = /work|career|job|intern|experience|adrenalin/.test(normalized);
     const asksForContact = /contact|email|reach|connect|get in touch/.test(normalized);
     const asksAboutAlvin = /about alvin|who is alvin|tell me about alvin/.test(normalized);
-    const asksForProjects = /all|list|show.*games|show.*projects|what.*games|which.*games/.test(normalized);
+    const asksForProjects = /all|list|show.*(?:games|projects|apps)|(?:what|which).*(?:games|projects|apps)/.test(normalized);
     const asksForPlayableGames = /can (i|we) play|playable|play.*games|games.*play/.test(normalized);
     const namedProject = state.knowledge.find((item) => {
       if (item.type !== "project") return false;
@@ -339,10 +343,10 @@
     let limit = 3;
     if (asksForPlayableGames) {
       text = "These portfolio games currently have a playable link:";
-      limit = 6;
+      limit = matches.length;
     } else if (asksForProjects) {
       text = "These are the projects currently shown in the portfolio:";
-      limit = 6;
+      limit = matches.length;
     } else if (matches[0].type === "work") {
       text = "Here’s Alvin’s relevant work experience:";
     } else if (matches[0].type === "contact") {
@@ -384,6 +388,8 @@
           <button class="assistant-suggestion" type="button">What did Alvin build at work?</button>
           <button class="assistant-suggestion" type="button">How can I contact Alvin?</button>
         </div>
+        <div class="assistant-verification" hidden></div>
+        <p class="assistant-ai-notice" hidden>AI questions are sent to Google Gemini. Please don’t enter private information.</p>
         <form class="assistant-form">
           <label class="sr-only" for="portfolio-assistant-input">Ask about Alvin’s portfolio</label>
           <input id="portfolio-assistant-input" class="assistant-input" type="text" maxlength="240" autocomplete="off" placeholder="Ask about projects or experience…" />
@@ -406,6 +412,38 @@
     const input = root.querySelector(".assistant-input");
     const sendButton = root.querySelector(".assistant-send");
     const status = root.querySelector(".assistant-status");
+    const verification = root.querySelector(".assistant-verification");
+    const aiNotice = root.querySelector(".assistant-ai-notice");
+    let aiConfig;
+    let aiWidget;
+    let aiToken = "";
+
+    async function configureAi() {
+      if (aiConfig || location.protocol === "file:") return;
+      try {
+        const response = await fetch("/api/chat", { cache: "no-store" });
+        if (!response.ok) return;
+        const config = await response.json();
+        if (!config.enabled || !config.siteKey) return;
+        aiConfig = config;
+        verification.hidden = false;
+        aiNotice.hidden = false;
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.onload = () => {
+          aiWidget = window.turnstile.render(verification, {
+            sitekey: config.siteKey, action: "portfolio-chat", size: "flexible", theme: "dark",
+            callback: token => { aiToken = token; },
+            "expired-callback": () => { aiToken = ""; },
+            "error-callback": () => { aiToken = ""; },
+          });
+        };
+        document.head.appendChild(script);
+      } catch (_error) {
+        // Static previews and unavailable AI endpoints keep the local search working.
+      }
+    }
 
     function scrollToLatest() {
       requestAnimationFrame(() => {
@@ -436,7 +474,10 @@
       launcher.setAttribute("aria-expanded", String(open));
       launcher.setAttribute("aria-label", open ? "Close portfolio assistant" : "Open portfolio assistant");
       panel.setAttribute("aria-hidden", String(!open));
-      if (open) setTimeout(() => input.focus(), 180);
+      if (open) {
+        configureAi();
+        setTimeout(() => input.focus(), 180);
+      }
       else launcher.focus();
     }
 
@@ -450,8 +491,45 @@
       addMessage(query, "user", false);
       const typing = addMessage('<span class="assistant-typing" aria-label="Thinking"><span></span><span></span><span></span></span>', "assistant", true);
 
-      await new Promise((resolve) => setTimeout(resolve, 320));
+      try {
+        await buildKnowledge();
+        status.textContent = "Online";
+      } catch (_error) {
+        status.textContent = "Refresh unavailable";
+        if (!state.knowledge.length) {
+          typing.remove();
+          addMessage("I couldn’t load the portfolio right now. Please try again shortly.", "assistant", false);
+          state.busy = false;
+          input.disabled = false;
+          sendButton.disabled = false;
+          input.focus();
+          return;
+        }
+        addMessage("I couldn’t refresh the latest content. These results use the last successfully loaded version.", "assistant", false);
+      }
       const answer = createAnswer(query);
+      if (aiConfig && aiToken) {
+        try {
+          const token = aiToken;
+          aiToken = "";
+          const response = await fetch("/api/chat", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: query, token }), signal: AbortSignal.timeout(30000),
+          });
+          if (!response.ok) throw new Error("AI unavailable");
+          const result = await response.json();
+          if (typeof result.answer !== "string" || !result.answer.trim()) throw new Error("Empty answer");
+          answer.text = result.answer;
+          status.textContent = "Gemini online";
+        } catch (_error) {
+          status.textContent = "Portfolio search";
+          addMessage("Gemini is unavailable right now. I’ll use the portfolio search instead.", "assistant", false);
+        } finally {
+          if (aiWidget !== undefined) window.turnstile.reset(aiWidget);
+        }
+      } else if (aiConfig) {
+        addMessage("AI verification isn’t ready yet. I’ll use the portfolio search for this question.", "assistant", false);
+      }
       typing.remove();
       const resultHtml = answer.results.length
         ? `<div class="assistant-results">${answer.results.map(resultMarkup).join("")}</div>`
@@ -487,7 +565,7 @@
         status.textContent = "Online";
       })
       .catch(() => {
-        status.textContent = "Online";
+        status.textContent = "Refresh unavailable";
       });
   }
 
