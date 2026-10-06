@@ -10,7 +10,7 @@ const request = (body, origin = "https://alvinportfolio.com") => new Request("ht
 
 test("public configuration never exposes secrets", async () => {
   const response = onRequestGet({ env });
-  assert.deepEqual(await response.json(), { enabled: true, siteKey: "public-site-key" });
+  assert.deepEqual(await response.json(), { enabled: true, siteKey: "public-site-key", missing: [] });
   assert.equal((await onRequestGet({ env: {} }).json()).enabled, false);
 });
 
