@@ -10,7 +10,8 @@ function configured(env) {
 }
 
 export function onRequestGet({ env }) {
-  return reply({ enabled: configured(env), siteKey: configured(env) ? env.TURNSTILE_SITE_KEY : null });
+  return reply({ enabled: configured(env), siteKey: configured(env) ? env.TURNSTILE_SITE_KEY : null,
+    missing: ["GEMINI_API_KEY", "TURNSTILE_SECRET_KEY", "TURNSTILE_SITE_KEY"].filter(name => !env[name]) });
 }
 
 async function readBody(request) {
