@@ -3,7 +3,7 @@ import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const pages = ["index.html", "work.html", "projects.html", "chatbot.js", "chatbot.css", "birdpop/privacy/index.html"];
+const pages = ["index.html", "work.html", "projects.html", "portfolio.css", "chatbot.js", "chatbot.css", "birdpop/privacy/index.html"];
 const media = new Map([
   ["Images", new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".avif"])],
   ["Videos", new Set([".mp4", ".webm", ".ogg"])]
