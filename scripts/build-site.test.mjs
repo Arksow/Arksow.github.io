@@ -11,7 +11,7 @@ test("publishes only approved pages and media, never environment files", async t
   for (const folder of ["Images", "Videos", "birdpop/privacy"]) {
     await mkdir(join(root, folder), { recursive: true });
   }
-  for (const file of ["index.html", "work.html", "projects.html", "portfolio.css", "chatbot.js", "chatbot.css", "birdpop/privacy/index.html", "Images/Test.png", "Videos/Test.mp4"]) {
+  for (const file of ["index.html", "work.html", "projects.html", "chatbot.js", "chatbot.css", "birdpop/privacy/index.html", "Images/Test.png", "Videos/Test.mp4"]) {
     await writeFile(join(root, file), "public fixture");
   }
   for (const file of [".env", ".env.example", "Images/.env", "Images/Thumbs.db", "Videos/.env.production"]) {
