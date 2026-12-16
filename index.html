@@ -869,10 +869,10 @@
           </h1>
           <div class="flex flex-col md:flex-row justify-center gap-6 mt-12">
             <a
-              href="projects.html"
+              href="#featured-work"
               class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold rounded-lg glow-effect hover:scale-105 transition duration-300 font-oxanium text-lg clickable"
             >
-              <i class="fas fa-gamepad mr-2"></i> VIEW PROJECTS
+              <i class="fas fa-gamepad mr-2" aria-hidden="true"></i> VIEW FEATURED WORK
             </a>
           </div>
         </div>
@@ -883,6 +883,65 @@
         <a href="#about" class="animate-bounce block clickable">
           <i class="fas fa-chevron-down text-3xl text-cyan-300"></i>
         </a>
+      </div>
+    </section>
+
+    <section id="featured-work" class="py-20 px-6 bg-black/50 scroll-mt-20" aria-labelledby="featured-work-title">
+      <div class="container mx-auto">
+        <div class="section-title">
+          <h2 id="featured-work-title" class="font-orbitron text-4xl font-bold neon-text-cyan">
+            Featured Work
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          <article class="bg-dark-gray rounded-xl p-6 neon-border-cyan">
+            <figure class="mb-5">
+              <img src="Images/Pico8Playtest.jpg" alt="An obstacle and platform layout in Alvin's PICO-8 game" class="w-full aspect-video object-contain bg-black rounded-lg" loading="lazy" />
+              <figcaption class="mt-2 text-sm text-gray-400">Gameplay from the recorded PICO-8 presentation.</figcaption>
+            </figure>
+            <h3 class="font-orbitron text-xl font-bold mb-3 text-white">PICO-8 Playtest &amp; QA</h3>
+            <p class="text-gray-300 mb-3">
+              I designed levels for a PICO-8 platformer and wrote seven playtest scenarios with pass and
+              fail criteria for mechanics such as wall slides, dashes and power-ups.
+            </p>
+            <p class="text-gray-300">
+              The playtest showed that players skipped a harder route in favour of an easier one.
+              I recorded how often it occurred, rated its severity and documented who would follow up.
+            </p>
+          </article>
+
+          <article class="bg-dark-gray rounded-xl p-6 neon-border-cyan">
+            <figure class="mb-5">
+              <img src="Images/MyNeighborhoodStore.png" alt="Stock and shelving in the My Neighborhood Store Unity prototype" class="w-full aspect-video object-contain bg-black rounded-lg" loading="lazy" />
+              <figcaption class="mt-2 text-sm text-gray-400">The stocking interaction in the Unity prototype.</figcaption>
+            </figure>
+            <h3 class="font-orbitron text-xl font-bold mb-3 text-white">My Neighborhood Store</h3>
+            <p class="text-gray-300 mb-3">
+              I built a Unity store simulation where players stock shelves, ring up purchases and
+              review their trading day. I broke the workflow into inventory, stocking, checkout and reporting.
+            </p>
+            <p class="text-gray-300">
+              The prototype connects shelf stock to cash and card checkout, then summarises store activity
+              in an end-of-day report.
+            </p>
+          </article>
+
+          <article class="bg-dark-gray rounded-xl p-6 neon-border-cyan">
+            <figure class="mb-5">
+              <img src="Images/AskEddyChatbot.jpeg" alt="The Ask Addy chatbot running on an Adrenalin Group event kiosk" class="w-full aspect-video object-contain bg-black rounded-lg" loading="lazy" />
+              <figcaption class="mt-2 text-sm text-gray-400">Ask Addy running on a kiosk display.</figcaption>
+            </figure>
+            <h3 class="font-orbitron text-xl font-bold mb-3 text-white">Ask Addy Event Kiosk</h3>
+            <p class="text-gray-300 mb-3">
+              As a web development intern at Adrenalin Group, I helped build Ask Addy, a chatbot for event
+              attendees. I worked on preparing information for the chatbot and testing its responses.
+            </p>
+            <p class="text-gray-300 mb-4">
+              The chatbot ran on a kiosk, giving attendees a way to ask questions at the event.
+            </p>
+            <a href="work.html#work" class="text-cyan-300 hover:text-cyan-200 underline clickable">See my Adrenalin Group work</a>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -902,17 +961,13 @@
                 Hi! I'm Alvin
               </h3>
               <p class="text-gray-300 mb-4">
-                I'm a game programmer who is currently studying in
-                NYP. From young, games were a way to kill time as I was an only
-                child and no one to play with after school. I enjoy exploring
-                various genres and pushing my creative and technical boundaries.
+                I study Game Development &amp; Technology at Nanyang Polytechnic.
+                My experience includes planning playtests, documenting issues, building interactive
+                software and troubleshooting hardware and software onsite.
               </p>
               <p class="text-gray-300 mb-4">
-                I'm always eager to learn, diving into programming problems, 
-                or tackling fun projects with others. Here you 
-                can see some of the projects to which I had the
-                opportunity of contributing as a team member and some of my
-                individual projects.
+                I’m interested in software testing and IT support. I’ve worked on school and client
+                projects that took an idea from implementation through user feedback or deployment.
               </p>
               <div class="mt-6">
                 <h4 class="font-oxanium text-xl font-bold text-white mb-3">
